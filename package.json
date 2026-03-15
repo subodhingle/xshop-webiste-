@@ -1,0 +1,28 @@
+{
+  "name": "ecommerce-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "admin-panel",
+    "api-gateway",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:services\"",
+    "dev:gateway": "npm run dev --workspace=api-gateway",
+    "dev:services": "concurrently --prefix-colors auto \"npm run dev --workspace=services/auth-service\" \"npm run dev --workspace=services/product-service\" \"npm run dev --workspace=services/order-service\" \"npm run dev --workspace=services/payment-service\" \"npm run dev --workspace=services/cart-service\"",
+    "build": "npm run build --workspaces --if-present",
+    "build:all": "npm run build --workspace=frontend && npm run build --workspace=admin-panel",
+    "test": "npm run test --workspaces --if-present",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "k8s:deploy": "kubectl apply -f infrastructure/kubernetes/",
+    "k8s:delete": "kubectl delete -f infrastructure/kubernetes/"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
